@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>人資萬應室 Year End Party</title>
+<meta name="claude:search" content="2026 人資萬應室 HRRR Year End Party 的活動當天指南，以手機閱讀為主。包含歡迎詞、活動流程、今晚可以做的事、活動 Bingo、HRRR 社群介紹與活動照片。明亮溫暖的綿羊與草地插畫風格，像一份活動手冊或年末派對指南。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: single mobile column, sky-to-meadow hero, then calm white sections joined by a sticky chip nav */
+:root{
+  --paper:#FFFEFB;      /* bright white ground */
+  --wool:#FBF5EA;       /* sheep-wool cream for soft panels */
+  --sky:#CFE3F0;        /* crayon sky */
+  --grass:#8CC46A;      /* meadow green */
+  --olive:#4F6B24;      /* deep hill green, primary ink accent */
+  --earth:#8A806A;      /* muted brown-grey from the banner */
+  --horn:#C99560;       /* ram-horn tan */
+  --red:#C5322A;        /* 人才 red, used sparingly */
+  --ink:#2F3322;        /* body text, green-biased near-black */
+  --muted:#6C6F5E;
+  --line:#E9E3D3;
+  --display:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --latin:"Fredoka","Noto Sans TC",ui-rounded,system-ui,sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,#AECFE6 0%,var(--sky) 55%,#E4EFF6 85%,var(--paper) 100%);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-block:44px 0}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--olive);background:rgba(255,255,255,.75);border-radius:999px;padding:5px 12px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero h1{margin:18px 0 0;font-family:var(--display);font-weight:900;line-height:1.12;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(60,90,120,.35),0 4px 14px rgba(40,70,100,.28)}
+.hero h1 .zh{display:block;font-size:clamp(40px,12vw,58px)}
+.hero h1 .en{display:block;font-family:var(--latin);font-weight:600;font-size:clamp(26px,8vw,38px);color:var(--red);text-shadow:0 2px 0 rgba(255,255,255,.7);margin-top:6px;letter-spacing:.01em}
+.hero h1 .yr{font-family:var(--latin);font-weight:600;font-size:.55em;vertical-align:.35em;margin-right:6px;color:var(--olive);text-shadow:none}
+.hero .lede{margin:14px 0 0;font-size:17px;font-weight:500;color:var(--olive);text-wrap:balance}
+.scene{display:block;width:100%;height:auto;margin-top:-6px}
+.cloud{position:absolute;z-index:1;background:#fff;border-radius:999px;opacity:.9;filter:blur(.3px)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:86px;height:26px;top:26px;right:-14px}
+.c1::before{width:40px;height:40px;top:-20px;left:14px}.c1::after{width:30px;height:30px;top:-12px;left:42px}
+.c2{width:64px;height:20px;top:150px;right:44px;opacity:.75}
+.c2::before{width:28px;height:28px;top:-14px;left:10px}.c2::after{width:22px;height:22px;top:-9px;left:30px}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sheep-hop{animation:hop 2.8s ease-in-out infinite;transform-box:fill-box}
+
+/* ---------- Sticky nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(255,254,251,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav ul{list-style:none;margin:0 auto;max-width:560px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:background .2s,color .2s,border-color .2s}
+.nav a.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.nav a:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--horn);outline-offset:2px}
+
+/* ---------- Sections ---------- */
+section{padding-block:52px 8px}
+.eyebrow{font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--horn);margin:0}
+h2{font-family:var(--display);font-weight:900;font-size:28px;line-height:1.3;margin:4px 0 0;text-wrap:balance;letter-spacing:.02em}
+h2 small{display:block;font-family:var(--latin);font-weight:500;font-size:16px;color:var(--muted);letter-spacing:0;margin-top:2px}
+h3{font-size:18px;font-weight:700;margin:0;line-height:1.45}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.en-line{font-family:var(--latin);font-weight:500;color:var(--olive)}
+
+.note{background:var(--wool);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.note .en-line{font-size:17px}
+.sign{font-weight:700;color:var(--olive)}
+
+/* schedule placeholder */
+.pending{border:2px dashed #D8D0BC;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.pending .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--earth);background:var(--wool);border-radius:999px;padding:3px 12px}
+.ghost{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center}
+.ghost span{height:12px;border-radius:6px;background:#EFEADF}
+.ghost span:first-child{height:22px;border-radius:8px;background:#E7EEDF}
+
+/* actions */
+.todo{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.todo li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.todo .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#EAF3E1;color:var(--olive)}
+.todo .ic svg{width:24px;height:24px}
+.todo h3{font-family:var(--latin);font-weight:600;font-size:17px;color:var(--olive)}
+.todo p{font-size:15px;color:var(--ink);margin-top:2px}
+.calm{margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#EEF6E6,#F6F1E3);display:flex;flex-direction:column;gap:6px}
+.calm .en-line{font-size:16px}
+
+/* bingo placeholder */
+.bingo{margin-top:20px;border-radius:22px;background:var(--wool);padding:20px;display:flex;flex-direction:column;gap:16px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid5 b{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--latin);font-weight:600;color:#D3CBB8;font-size:15px}
+.grid5 b.free{background:var(--grass);border-color:var(--grass);color:#fff;font-size:12px}
+
+/* about */
+.about-hero{margin-top:20px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#9DB86A,#6F8E35);color:#fff;padding:24px 22px;position:relative}
+.about-hero .zh{font-family:var(--display);font-weight:900;font-size:30px;line-height:1.2;letter-spacing:.06em}
+.about-hero .en{font-family:var(--latin);font-weight:600;letter-spacing:.12em;font-size:13px;text-transform:uppercase;opacity:.92;margin-top:6px}
+.about-hero svg{position:absolute;right:-8px;bottom:-10px;width:110px;opacity:.95}
+.sub{font-size:15px;font-weight:700;color:var(--olive);margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{border-radius:18px;background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.svc .k{font-family:var(--latin);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--horn);font-weight:600}
+.svc h3{font-size:17px}
+.svc p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;border-radius:16px;padding:15px 18px;background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(197,50,42,.22)}
+.btn.todo-link{background:#fff;color:var(--muted);border:2px dashed #D8D0BC;box-shadow:none;font-weight:500;font-size:15px}
+.links{display:grid;gap:8px}
+.link{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);min-width:0}
+.link .lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--latin);font-weight:600;font-size:15px}
+.link .t{min-width:0}
+.link .t b{display:block;font-size:15px;line-height:1.4}
+.link .t span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link .go{color:var(--muted);font-size:13px}
+.link.wait .go{font-size:12px;color:var(--earth);background:var(--wool);padding:2px 8px;border-radius:999px}
+
+/* photos */
+.photos{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photos div{aspect-ratio:1;border-radius:14px;background:repeating-linear-gradient(135deg,#F3EEE2 0 10px,#F8F4EB 10px 20px);display:grid;place-items:center;color:#CFC6B1}
+.photos div:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.photos svg{width:28px;height:28px}
+.photo-note{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+
+/* footer */
+footer{margin-top:56px;position:relative}
+footer svg{display:block;width:100%;height:auto}
+footer .wrap{background:var(--olive);color:#F2F5E9;padding-block:6px 36px;max-width:none;text-align:center;display:flex;flex-direction:column;gap:6px}
+footer .bye{font-family:var(--latin);font-weight:600;font-size:20px;color:#fff}
+footer small{font-size:13px;opacity:.85}
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:46px;height:46px;border-radius:50%;border:none;background:var(--olive);color:#fff;box-shadow:0 6px 16px rgba(47,51,34,.25);display:grid;place-items:center;cursor:pointer}
+.totop svg{width:20px;height:20px}
+</style>
+
+<header class="hero" id="top">
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="wrap">
+    <span class="badge"><i></i>HR Room of Requirement</span>
+    <h1>
+      <span class="zh"><span class="yr">2026</span>人資萬應室</span>
+      <span class="en">Year End Party</span>
+    </h1>
+    <p class="lede">今晚，讓我們好好相聚。</p>
+  </div>
+  <svg class="scene" viewBox="0 0 400 190" aria-hidden="true">
+    <path d="M0 110 C80 70 170 80 230 104 S350 80 400 92 V190 H0Z" fill="#B9D88F"/>
+    <path d="M0 138 C90 112 190 122 260 140 S360 124 400 132 V190 H0Z" fill="#8CC46A"/>
+    <!-- sheep -->
+    <g class="sheep-hop">
+      <rect x="250" y="122" width="8" height="24" rx="4" fill="#4A3B33"/>
+      <rect x="300" y="122" width="8" height="24" rx="4" fill="#4A3B33"/>
+      <g fill="#FBF5EA">
+        <circle cx="262" cy="104" r="20"/><circle cx="286" cy="96" r="22"/><circle cx="308" cy="106" r="19"/>
+        <circle cx="270" cy="122" r="18"/><circle cx="298" cy="124" r="18"/><circle cx="250" cy="114" r="14"/><circle cx="318" cy="118" r="14"/>
+      </g>
+      <ellipse cx="236" cy="96" rx="15" ry="18" fill="#F2D9B5"/>
+      <path d="M224 86 q-12 -2 -12 8" stroke="#E9C79B" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#FBF5EA"><circle cx="236" cy="78" r="9"/><circle cx="246" cy="82" r="7"/><circle cx="228" cy="80" r="6"/></g>
+      <circle cx="231" cy="96" r="2.6" fill="#2F2A26"/><circle cx="242" cy="96" r="2.6" fill="#2F2A26"/>
+      <ellipse cx="226" cy="103" rx="3.4" ry="2" fill="#F1A9A0" opacity=".8"/><ellipse cx="247" cy="103" rx="3.4" ry="2" fill="#F1A9A0" opacity=".8"/>
+      <path d="M233 105 q3 3 6 0" stroke="#2F2A26" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g fill="#6FA34B">
+      <path d="M30 190 l6 -26 l4 26z"/><path d="M42 190 l8 -34 l3 34z"/><path d="M360 190 l5 -24 l4 24z"/><path d="M150 190 l4 -20 l4 20z"/>
+    </g>
+    <g fill="#D4553C"><circle cx="58" cy="160" r="4"/><circle cx="66" cy="166" r="3.5"/><circle cx="372" cy="158" r="4"/><circle cx="160" cy="164" r="3.2"/></g>
+  </svg>
+</header>
+
+<nav class="nav" aria-label="頁面導覽">
+  <ul>
+    <li><a href="#welcome">歡迎</a></li>
+    <li><a href="#schedule">活動流程</a></li>
+    <li><a href="#tonight">今晚可以做</a></li>
+    <li><a href="#bingo">活動 Bingo</a></li>
+    <li><a href="#about">關於 HRRR</a></li>
+    <li><a href="#photos">活動照片</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="welcome" class="wrap">
+    <p class="eyebrow">Welcome</p>
+    <h2>很高興你來了！<small>Welcome to our Year-End Gathering!</small></h2>
+    <div class="stack">
+      <p>在忙碌的一年即將落幕之際，很開心能和你一起度過這個夜晚。</p>
+      <p>今晚，我們希望創造一個輕鬆自在的空間，讓來自不同領域的朋友彼此認識、分享故事，交換生活與職涯上的靈感。</p>
+      <p>無論你是第一次參加人資萬應室的活動，還是已經認識許多社群夥伴，都歡迎你放下平日的忙碌，享受今晚的交流與相聚。</p>
+      <div class="note">
+        <p class="eyebrow">Your Guide for Tonight</p>
+        <p>這個網站是為今晚的活動參與者準備的小小指南。你可以在這裡找到活動流程、互動活動介紹，以及今晚聚會所需的相關資訊。</p>
+        <p class="en-line">So, take a look around, meet someone new, and enjoy the evening!</p>
+        <p class="sign">很高興今晚有你，一起為今年留下美好的回憶。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="wrap">
+    <p class="eyebrow">Schedule</p>
+    <h2>活動流程<small>Tonight's Program</small></h2>
+    <div class="stack">
+      <div class="pending" role="status">
+        <span class="tag">即將公布</span>
+        <div class="ghost" aria-hidden="true"><span></span><span style="width:70%"></span></div>
+        <div class="ghost" aria-hidden="true"><span></span><span style="width:85%"></span></div>
+        <div class="ghost" aria-hidden="true"><span></span><span style="width:60%"></span></div>
+        <p style="color:var(--muted);font-size:15px">今晚的完整流程會在這裡更新，請稍後再回來看看。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tonight" class="wrap">
+    <p class="eyebrow">Make the Most of Tonight</p>
+    <h2>在這裡你可以做什麼？</h2>
+    <p style="margin-top:12px">很高興你來到這裡！今晚，你可以自在地：</p>
+    <ol class="todo">
+      <li>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+        <div><h3>Meet new people</h3><p>認識新朋友，拓展生活圈。</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg></span>
+        <div><h3>Connect on LinkedIn</h3><p>主動認識不同領域的夥伴，交換 LinkedIn。</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2l-3-2h-4"/></svg></span>
+        <div><h3>Have genuine conversations</h3><p>真誠地分享想法、經驗與故事。</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a5 5 0 0 1 0 10h-2"/></svg></span>
+        <div><h3>Exchange perspectives</h3><p>與 HR 及不同領域的工作者交流職涯與生活靈感。</p></div>
+      </li>
+    </ol>
+    <div class="calm">
+      <p class="en-line">No pressure, no expectations. Just be yourself and enjoy the conversations.</p>
+      <p>不需要刻意社交，也不需要預設期待。自在交流，享受今晚就好！</p>
+    </div>
+  </section>
+
+  <section id="bingo" class="wrap">
+    <p class="eyebrow">Activity</p>
+    <h2>活動 Bingo<small>Networking Bingo</small></h2>
+    <div class="bingo">
+      <div class="grid5" aria-hidden="true">
+        <b>B</b><b>I</b><b>N</b><b>G</b><b>O</b>
+        <b></b><b></b><b></b><b></b><b></b>
+        <b></b><b></b><b class="free">FREE</b><b></b><b></b>
+        <b></b><b></b><b></b><b></b><b></b>
+        <b></b><b></b><b></b><b></b><b></b>
+      </div>
+      <p style="font-size:15px;color:var(--muted)">Bingo 玩法與題目即將登場，敬請期待！</p>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <p class="eyebrow">About HRRR</p>
+    <h2>關於 HRRR 人資萬應室</h2>
+    <div class="about-hero">
+      <div class="zh">人資<br>萬應室</div>
+      <div class="en">HR Room of Requirement</div>
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="#FBF5EA"><circle cx="42" cy="52" r="18"/><circle cx="64" cy="46" r="20"/><circle cx="84" cy="56" r="17"/><circle cx="54" cy="70" r="16"/><circle cx="78" cy="72" r="16"/></g>
+        <rect x="52" y="82" width="6" height="14" rx="3" fill="#6B5B4E"/><rect x="76" y="82" width="6" height="14" rx="3" fill="#6B5B4E"/>
+        <ellipse cx="30" cy="50" rx="12" ry="14" fill="#8A7A6C"/>
+        <circle cx="26" cy="48" r="3.4" fill="#fff"/><circle cx="34" cy="48" r="3.4" fill="#fff"/><circle cx="26.6" cy="48.4" r="1.7" fill="#222"/><circle cx="34.6" cy="48.4" r="1.7" fill="#222"/>
+      </svg>
+    </div>
+    <div class="stack">
+      <p>HRRR（HR Room of Requirement，人資萬應室）是一個以人才為核心、跨領域連結為基礎的開放型專業社群。串聯不同產業、職能與背景的人才，透過專業交流、跨界對話、主題活動與多元體驗，探索人才發展、職涯成長及未來工作的更多可能。</p>
+      <p>加入 HRRR，你可以拓展人脈、交流實務經驗、獲取跨領域新知，找到志同道合的夥伴與合作機會，讓每一次連結都成為學習、成長與共創的起點。</p>
+      <p>我們希望透過跨領域的人資交流、知識分享與實體體驗，建立一個讓 HR 專業工作者彼此連結、共同成長的社群。</p>
+    </div>
+
+    <p class="sub">我們的服務</p>
+    <div class="cards2">
+      <div class="svc"><span class="k">Weekly</span><h3>週報</h3><p>每週整理人資與職場相關的新知與觀點。</p></div>
+      <div class="svc"><span class="k">Journal</span><h3>顯化日誌</h3><p>記錄目標與心念，陪你一步步實現。</p></div>
+    </div>
+
+    <p class="sub">加入我們</p>
+    <!-- 入會連結：請把 href 換成正式網址，並移除 todo-link class -->
+    <a class="btn todo-link" href="#about" id="join">入會連結（待補上）</a>
+
+    <p class="sub">社群連結</p>
+    <div class="links">
+      <a class="link" href="https://www.instagram.com/hrrr.2024/" target="_blank" rel="noopener">
+        <span class="lg" style="background:#C5322A">IG</span>
+        <span class="t"><b>Instagram</b><span>@hrrr.2024</span></span><span class="go">前往 ↗</span>
+      </a>
+      <a class="link wait" href="#about">
+        <span class="lg" style="background:#2C6A9E">in</span>
+        <span class="t"><b>LinkedIn</b><span>人資萬應室 HR Room of Requirement</span></span><span class="go">連結待補</span>
+      </a>
+      <a class="link wait" href="#about">
+        <span class="lg" style="background:#3F5E9A">f</span>
+        <span class="t"><b>Facebook</b><span>人資萬應室</span></span><span class="go">連結待補</span>
+      </a>
+    </div>
+
+    <p class="sub">子社群</p>
+    <div class="links">
+      <a class="link wait" href="#about">
+        <span class="lg" style="background:var(--olive)">FJ</span>
+        <span class="t"><b>The Future of Jobs Study Club</b><span>未來工作讀書會</span></span><span class="go">連結待補</span>
+      </a>
+      <a class="link wait" href="#about">
+        <span class="lg" style="background:var(--horn)">心</span>
+        <span class="t"><b>心想事成聊天室</b><span>Chat Room</span></span><span class="go">連結待補</span>
+      </a>
+      <a class="link wait" href="#about">
+        <span class="lg" style="background:var(--earth)">TR</span>
+        <span class="t"><b>Taiwan Relocation Language Exchange</b><span>語言交換社群</span></span><span class="go">連結待補</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="photos" class="wrap">
+    <p class="eyebrow">Photos</p>
+    <h2>活動照片<small>Moments from Tonight</small></h2>
+    <div class="photos" aria-hidden="true">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+      <div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <p class="photo-note">活動照片將在會後更新於此，敬請期待。</p>
+  </section>
+</main>
+
+<footer>
+  <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C90 6 180 4 250 20 S360 10 400 18 V40Z" fill="#4F6B24"/></svg>
+  <div class="wrap">
+    <p class="bye">Enjoy the evening!</p>
+    <small>2026 人資萬應室 Year End Party · HRRR</small>
+  </div>
+</footer>
+
+<button class="totop" type="button" aria-label="回到頂端" id="totop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></button>
+
+<script>
+(function(){
+  document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  function setOn(id){
+    links.forEach(function(a){a.classList.toggle('on',a===map[id])});
+    var a=map[id];if(a){var ul=a.closest('ul');ul.scrollTo({left:a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
+})();
+</script>
+
+</body></html>
