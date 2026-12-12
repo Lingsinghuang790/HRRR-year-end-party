@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>人資萬應室 Year End Party</title>
-<meta name="claude:search" content="2026 人資萬應室 HRRR Year End Party 的活動當天指南，以手機閱讀為主。包含歡迎詞、活動流程、今晚可以做的事、活動 Bingo、HRRR 社群介紹與活動照片。明亮溫暖的綿羊與草地插畫風格，像一份活動手冊或年末派對指南。">
+<meta name="claude:search" content="2026 人資萬應室 HRRR Year End Party 的活動當天指南，以手機閱讀為主。包含歡迎詞、活動流程、今晚可以做的事、可互動的 4×4 活動 Bingo（選擇題、簡答題、社交挑戰）、HRRR 社群介紹與活動照片。明亮溫暖的綿羊與草地插畫風格，像一份活動手冊或年末派對指南。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,11 +91,97 @@ p{margin:0}
 .calm{margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#EEF6E6,#F6F1E3);display:flex;flex-direction:column;gap:6px}
 .calm .en-line{font-size:16px}
 
-/* bingo placeholder */
-.bingo{margin-top:20px;border-radius:22px;background:var(--wool);padding:20px;display:flex;flex-direction:column;gap:16px}
-.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.grid5 b{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--latin);font-weight:600;color:#D3CBB8;font-size:15px}
-.grid5 b.free{background:var(--grass);border-color:var(--grass);color:#fff;font-size:12px}
+/* bingo */
+.bingo,.bq,.bw{--b-sage:#5E8050;--b-sage-dk:#3F5A34;--b-sage-soft:#EAF1E3;--b-char:#33362B}
+.bingo{margin-top:20px;border-radius:22px;background:var(--wool);padding:14px 14px 12px;display:flex;flex-direction:column;gap:16px}
+.b-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cell{position:relative;appearance:none;-webkit-appearance:none;font:inherit;color:var(--b-char);aspect-ratio:1;min-height:72px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 3px rgba(47,51,34,.07);padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;min-width:0}
+.cell .n{font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--horn);line-height:1.2}
+.cell .t{font-size:13px;font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.cell .ck{position:absolute;top:5px;right:5px;width:15px;height:15px;display:none}
+.cell:active{transform:scale(.96)}
+.cell:focus-visible,.opt:focus-visible,.bq-back:focus-visible,.bq-submit:focus-visible,.b-reset:focus-visible{outline:3px solid var(--horn);outline-offset:2px}
+.cell.sel{background:var(--b-sage-soft);border-color:var(--b-sage)}
+.cell.done{background:var(--b-sage);border-color:var(--b-sage);color:#fff}
+.cell.done .n{color:rgba(255,255,255,.82)}
+.cell.done .ck{display:block}
+.cell.line{box-shadow:0 0 0 2px var(--horn),0 1px 3px rgba(47,51,34,.1)}
+.b-hint{text-align:center;font-size:14.5px;color:var(--muted);line-height:1.65;padding-inline:4px}
+.b-prog{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.b-prog-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+.b-prog-row b{font-family:var(--latin);font-weight:600;font-size:20px;color:var(--b-char);font-variant-numeric:tabular-nums}
+.b-bar{height:8px;border-radius:99px;background:#EDE7D8;overflow:hidden}
+.b-bar i{display:block;height:100%;width:0;background:var(--b-sage);border-radius:99px;transition:width .4s}
+.b-lines{align-self:flex-start;font-size:13px;font-weight:700;color:var(--b-sage-dk);background:var(--b-sage-soft);border-radius:999px;padding:2px 12px}
+.b-reset{align-self:center;background:none;border:none;font:inherit;font-size:13px;color:var(--earth);text-decoration:underline;cursor:pointer;padding:8px 12px}
+
+/* question screen */
+.bq,.bw{position:fixed;inset:0;z-index:30;background:var(--paper);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.bq-in{width:100%;max-width:560px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bq-top{border-bottom:1px solid var(--line);flex:none}
+.bq-top .bq-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.bq-back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:700;color:var(--olive);background:none;border:none;padding:0 12px 0 0;min-height:44px;cursor:pointer}
+.bq-back svg{width:18px;height:18px}
+.bq-num{font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.06em;color:var(--muted)}
+.bq-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-block:26px 24px}
+.bq-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;line-height:1.6}
+.chip.type{background:var(--b-sage-soft);color:var(--b-sage-dk)}
+.chip.cat{background:var(--wool);color:var(--earth)}
+.bq-q{font-size:22px;line-height:1.5;font-weight:900;margin:18px 0 0;text-wrap:balance;letter-spacing:.01em}
+.bq-hint{margin-top:10px;font-size:15px;color:var(--earth)}
+.bq-form{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:52px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid #CFC8B4;flex:none;display:grid;place-items:center}
+.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.opt.multi .dot{border-radius:7px}
+.opt[aria-pressed=true]{border-color:var(--b-sage);background:var(--b-sage-soft)}
+.opt[aria-pressed=true] .dot{background:var(--b-sage);border-color:var(--b-sage)}
+.opt[aria-pressed=true] .dot::after{transform:scale(1)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.right{border-color:var(--b-sage);background:var(--b-sage-soft)}
+.opt.wrong{border-color:#D9908A;background:#FBEDEA}
+.fld label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;line-height:1.6;resize:vertical;display:block}
+.fld input:focus,.fld textarea:focus{outline:3px solid rgba(94,128,80,.25);border-color:var(--b-sage)}
+.fld input:disabled,.fld textarea:disabled{background:#F7F4EA;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.fld .help{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.fb{border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.7;display:flex;flex-direction:column;gap:4px}
+.fb b{font-size:16px}
+.fb.no{background:#FBEDEA;color:#8F2A22}
+.fb.err{background:#FFF3DD;color:#7A5418}
+.fb.ok{background:var(--b-sage-soft);color:var(--b-sage-dk)}
+.bq-bar{border-top:1px solid var(--line);background:var(--paper);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));flex:none}
+.bq-submit{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--b-sage);border:2px solid var(--b-sage);border-radius:16px;padding:12px;min-height:52px;cursor:pointer}
+.bq-submit.alt{background:#fff;color:var(--b-sage-dk)}
+.bq-ok{position:absolute;inset:0;z-index:2;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;cursor:pointer;animation:bfade .25s ease-out}
+.bq-ok svg{width:84px;height:84px}
+.bq-ok .ring{stroke-dasharray:176;stroke-dashoffset:0;animation:bdraw .6s ease-out}
+.bq-ok .tick{stroke-dasharray:40;stroke-dashoffset:0;animation:bdraw .4s .35s ease-out backwards}
+.bq-ok .t{font-size:24px;font-weight:900;color:var(--b-sage-dk)}
+.bq-ok .e{max-width:340px;font-size:15px;color:var(--muted);line-height:1.7}
+.bq-ok .s{font-family:var(--latin);font-weight:600;color:var(--earth);font-size:15px;letter-spacing:.04em}
+@keyframes bfade{from{opacity:0}to{opacity:1}}
+@keyframes bdraw{from{stroke-dashoffset:176}to{stroke-dashoffset:0}}
+.bq-ok .tick{animation-name:bdraw2}
+@keyframes bdraw2{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+
+/* bingo celebration */
+.bw{background:linear-gradient(180deg,var(--wool),var(--paper) 70%);align-items:center;justify-content:center;overflow:hidden}
+.bw-in{width:100%;max-width:420px;padding:24px max(24px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;position:relative;z-index:2;max-height:100%;overflow-y:auto}
+.bw h3{font-family:var(--latin);font-weight:600;font-size:64px;line-height:1;letter-spacing:.04em;color:var(--b-sage);margin:0;text-shadow:0 3px 0 rgba(201,149,96,.35)}
+.bw .sub2{font-family:var(--latin);font-weight:500;font-size:20px;color:var(--olive)}
+.bw .zh{font-size:16px;color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:min(220px,64vw);margin-top:6px}
+.mini i{aspect-ratio:1;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.mini i.d{background:#D5E3CB;border-color:#D5E3CB}
+.mini i.l{background:var(--b-sage);border-color:var(--b-sage)}
+.bw .stat{font-size:15px;color:var(--muted)}
+.bw .stat b{color:var(--b-char);font-family:var(--latin);font-weight:600;font-size:18px}
+.bw .bq-submit{max-width:320px;margin-top:6px}
+.conf{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;z-index:1;animation:bfall 2.6s ease-in forwards}
+@keyframes bfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
 
 /* about */
 .about-hero{margin-top:20px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#9DB86A,#6F8E35);color:#fff;padding:24px 22px;position:relative}
@@ -245,16 +331,18 @@ footer small{font-size:13px;opacity:.85}
   <section id="bingo" class="wrap">
     <p class="eyebrow">Activity</p>
     <h2>活動 Bingo<small>Networking Bingo</small></h2>
-    <div class="bingo">
-      <div class="grid5" aria-hidden="true">
-        <b>B</b><b>I</b><b>N</b><b>G</b><b>O</b>
-        <b></b><b></b><b></b><b></b><b></b>
-        <b></b><b></b><b class="free">FREE</b><b></b><b></b>
-        <b></b><b></b><b></b><b></b><b></b>
-        <b></b><b></b><b></b><b></b><b></b>
+    <div class="bingo" id="bingoApp">
+      <div class="b-grid" id="bGrid" role="group" aria-label="Bingo 題目"></div>
+      <p class="b-hint">點擊任一格，開始挑戰！完成任務，看看你能不能連成 Bingo！</p>
+      <div class="b-prog" role="status" aria-live="polite">
+        <div class="b-prog-row"><span>已完成</span><b id="bCount">0 / 16</b></div>
+        <div class="b-bar"><i id="bFill"></i></div>
+        <div class="b-lines" id="bLines" hidden></div>
       </div>
-      <p style="font-size:15px;color:var(--muted)">Bingo 玩法與題目即將登場，敬請期待！</p>
+      <button type="button" class="b-reset" id="bReset">重設進度</button>
     </div>
+    <div class="bq" id="bq" role="dialog" aria-modal="true" aria-label="Bingo 題目" hidden></div>
+    <div class="bw" id="bw" role="dialog" aria-modal="true" aria-label="Bingo 成功" hidden></div>
   </section>
 
   <section id="about" class="wrap">
@@ -353,6 +441,360 @@ footer small{font-size:13px;opacity:.85}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
     Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
   }
+})();
+</script>
+
+<script>
+/* ===== 活動 Bingo ===== */
+(function(){
+'use strict';
+var KEY='hrrr-bingo-2026-v1';
+
+/* ---------- 題庫（只改這裡就能換題目）----------
+   type: multiple_choice | short_answer | social_challenge
+   multiple_choice：options、correctAnswer（字串；複選時為陣列）、multiple（true 為複選）
+   short_answer：acceptedAnswers（每項可是字串，或「同一個答案的多種寫法」陣列）、minimumAnswers、correctAnswer（答錯時顯示）
+   social_challenge：不驗證內容，填寫對方名字後自行確認完成
+   correctAnswer 為 null、acceptedAnswers 為 [] 表示「答案待確認」：只要有作答就算完成。
+*/
+var QUESTIONS=[
+ {id:1,title:'發起人',category:'認識 HRRR',type:'short_answer',
+  question:'找到至少三位 HRRR 的發起人，並寫下他們的名字。',
+  placeholder:'輸入名字，用逗號或換行分隔',
+  acceptedAnswers:[],correctAnswer:null,minimumAnswers:3,explanation:''}, /* TODO 待提供發起人名單 */
+ {id:2,title:'合作單位',category:'認識 HRRR',type:'short_answer',
+  question:'HRRR 有哪些合作單位？',
+  placeholder:'輸入你知道的合作單位',
+  acceptedAnswers:[],correctAnswer:null,minimumAnswers:1,explanation:''}, /* TODO 待確認題目及答案 */
+ {id:3,title:'年中活動',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位參加過 HRRR 六月年中活動的人。'},
+ {id:4,title:'設立年份',category:'認識 HRRR',type:'multiple_choice',
+  question:'HRRR 正式設立的年份是？',
+  options:['2022','2023','2024','2025'],multiple:false,
+  correctAnswer:null,explanation:''}, /* TODO 待提供正確年份（選項也可調整） */
+ {id:5,title:'贊助物品',category:'認識 HRRR',type:'short_answer',
+  question:'HRRR 唯一贊助的實體物品是什麼？',hint:'提示：類似日誌',
+  placeholder:'輸入你的答案',
+  acceptedAnswers:[],correctAnswer:null,minimumAnswers:1,explanation:''}, /* TODO 待提供答案 */
+ {id:6,title:'子社群',category:'認識 HRRR',type:'short_answer',
+  question:'HRRR 有哪些社群？請至少寫出兩個。',
+  placeholder:'輸入社群名稱，用逗號或換行分隔',
+  acceptedAnswers:[
+   ['The Future of Jobs Study Club','Future of Jobs Study Club','Future of Jobs','未來工作讀書會'],
+   ['心想事成聊天室','心思事成聊天室','心想事成'],
+   ['Taiwan Relocation Language Exchange','Taiwan Relocation','Relocation Language Exchange']
+  ],
+  correctAnswer:'The Future of Jobs Study Club、心想事成聊天室、Taiwan Relocation Language Exchange',
+  minimumAnswers:2,explanation:'這三個都是 HRRR 的子社群。'},
+ {id:7,title:'每週分享',category:'認識 HRRR',type:'short_answer',
+  question:'HRRR 每週固定分享什麼資訊？',
+  placeholder:'輸入你的答案',
+  acceptedAnswers:['週報','HRRR 週報','weekly'],correctAnswer:'週報',minimumAnswers:1,
+  explanation:'HRRR 每週都會發送週報。'}, /* TODO 請確認此答案 */
+ {id:8,title:'怎麼認識',category:'認識夥伴',type:'social_challenge',
+  question:'找一個不認識的人，問問他是怎麼認識 HRRR 的。'},
+ {id:9,title:'同產業',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位和你在同產業的夥伴，請他簽名。'},
+ {id:10,title:'你辛苦了',category:'分享交流',type:'social_challenge',
+  question:'跟你旁邊的人說一聲「你辛苦了」，請他簽名。'},
+ {id:11,title:'書影音',category:'分享交流',type:'social_challenge',
+  question:'和一位夥伴分享你最近看的書、電影或影集，請他簽名。'},
+ {id:12,title:'跨產業',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位和你做不同行業的人，請他簽名。'},
+ {id:13,title:'同校',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位同校的夥伴，請他簽名。'},
+ {id:14,title:'同年資',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位和你工作年資相同的夥伴，請他簽名。'},
+ {id:15,title:'不做 HR',category:'分享交流',type:'social_challenge',
+  question:'找一位夥伴，和他聊聊如果不做 HR，你會做什麼。'},
+ {id:16,title:'舒壓方式',category:'分享交流',type:'social_challenge',
+  question:'壓力大的時候，你會做什麼事或吃什麼來舒壓？請夥伴分享並簽名。'}
+];
+var TYPE_NAME={multiple_choice:'選擇題',short_answer:'簡答題',social_challenge:'社交挑戰'};
+
+/* ---------- 連線判定（4×4：4 橫、4 直、2 斜）---------- */
+var LINES=[];
+(function(){
+  for(var i=0;i<4;i++){LINES.push([i*4,i*4+1,i*4+2,i*4+3]);LINES.push([i,i+4,i+8,i+12]);}
+  LINES.push([0,5,10,15]);LINES.push([3,6,9,12]);
+})();
+
+/* ---------- 進度儲存 ---------- */
+var state={done:{},lines:[]};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&s.done){
+      QUESTIONS.forEach(function(q){if(s.done[q.id])state.done[q.id]=s.done[q.id]});
+    }
+  }catch(e){}
+}
+function isDone(i){return !!state.done[QUESTIONS[i].id]}
+function doneCount(){return QUESTIONS.filter(function(q){return state.done[q.id]}).length}
+function doneLines(){return LINES.filter(function(l){return l.every(isDone)})}
+function lineKey(l){return l.join('-')}
+
+/* ---------- 小工具 ---------- */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function norm(s){return String(s).toLowerCase().replace(/[\s\-_.,，。、:：;；'"“”‘’!?！？()（）]/g,'')}
+function parseEntries(text){
+  var seen={},out=[];
+  String(text).split(/[\n,，、;；]+/).forEach(function(p){
+    p=p.trim();if(!p)return;
+    var k=norm(p);if(!k||seen[k])return;seen[k]=1;out.push(p);
+  });
+  return out;
+}
+function sameSet(a,b){
+  if(a.length!==b.length)return false;
+  return a.every(function(x){return b.indexOf(x)>-1});
+}
+
+/* ---------- 答案驗證 ---------- */
+function check(q,ans){
+  if(q.type==='social_challenge'){
+    return String(ans).trim()?{status:'correct'}:{status:'invalid',msg:'請先填寫夥伴的名字。'};
+  }
+  if(q.type==='multiple_choice'){
+    if(!ans.length)return {status:'invalid',msg:q.multiple?'請至少選擇一個答案。':'請先選擇一個答案。'};
+    if(q.correctAnswer==null)return {status:'correct',recorded:true};
+    var right=[].concat(q.correctAnswer);
+    return sameSet(ans,right)?{status:'correct'}:{status:'wrong'};
+  }
+  /* short_answer */
+  var entries=parseEntries(ans),min=Math.max(1,q.minimumAnswers||1);
+  if(!entries.length)return {status:'invalid',msg:'請先輸入答案。'};
+  if(entries.length<min)return {status:'invalid',msg:'請至少寫出 '+min+' 個答案（目前 '+entries.length+' 個）。'};
+  if(!q.acceptedAnswers||!q.acceptedAnswers.length)return {status:'correct',recorded:true};
+  var groups=q.acceptedAnswers.map(function(g){return [].concat(g).map(norm)}),hit={};
+  entries.forEach(function(e){
+    var n=norm(e);
+    groups.forEach(function(g,i){if(g.indexOf(n)>-1)hit[i]=1});
+  });
+  return Object.keys(hit).length>=min?{status:'correct'}:{status:'wrong'};
+}
+
+/* ---------- 棋盤 ---------- */
+var CHECK_SVG='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#fff"/><path d="M4.5 8.2l2.4 2.4 4.6-5" fill="none" stroke="#5E8050" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var grid=$('bGrid');
+function buildGrid(){
+  grid.innerHTML=QUESTIONS.map(function(q,i){
+    return '<button type="button" class="cell" data-i="'+i+'">'+CHECK_SVG+'<span class="n">'+pad(i+1)+'</span><span class="t">'+esc(q.title)+'</span></button>';
+  }).join('');
+}
+function refresh(){
+  var inLine={};
+  var lines=doneLines();
+  lines.forEach(function(l){l.forEach(function(i){inLine[i]=1})});
+  var cells=grid.children;
+  for(var i=0;i<cells.length;i++){
+    var d=isDone(i);
+    cells[i].classList.toggle('done',d);
+    cells[i].classList.toggle('line',!!inLine[i]);
+    cells[i].setAttribute('aria-label','第 '+(i+1)+' 題：'+QUESTIONS[i].title+(d?'（已完成）':''));
+  }
+  var n=doneCount();
+  $('bCount').textContent=n+' / '+QUESTIONS.length;
+  $('bFill').style.width=(n/QUESTIONS.length*100)+'%';
+  var bl=$('bLines');
+  bl.hidden=!lines.length;
+  bl.textContent='已連成 '+lines.length+' 條 Bingo';
+}
+function markSel(i){
+  var cells=grid.children;
+  for(var k=0;k<cells.length;k++)cells[k].classList.toggle('sel',k===i);
+}
+
+/* ---------- 畫面切換 ---------- */
+var ov=$('bq'),bw=$('bw'),cur=-1,busy=false,timer=null,lastCell=null,wrongMode=false;
+function lock(on){document.documentElement.style.overflow=on?'hidden':''}
+
+function inputHTML(q,saved,isDone){
+  var dis=isDone?' disabled':'';
+  if(q.type==='multiple_choice'){
+    var sel=saved||[];
+    return '<div class="opts" role="group" aria-label="選項">'+q.options.map(function(o,k){
+      var on=sel.indexOf(o)>-1;
+      return '<button type="button" class="opt'+(q.multiple?' multi':'')+'" data-k="'+k+'" aria-pressed="'+on+'"'+dis+'><span class="dot"></span><span>'+esc(o)+'</span></button>';
+    }).join('')+'</div>';
+  }
+  if(q.type==='short_answer'){
+    var min=q.minimumAnswers||1;
+    return '<div class="fld"><label for="bAns">你的答案</label><textarea id="bAns" rows="'+(min>1?4:3)+'" placeholder="'+esc(q.placeholder||'輸入你的答案')+'"'+dis+'>'+esc(saved||'')+'</textarea>'+
+      (min>1?'<p class="help">請至少寫出 '+min+' 個答案，可用逗號或換行分隔。</p>':'')+'</div>';
+  }
+  return '<div class="fld"><label for="bAns">對方的名字</label><input id="bAns" type="text" autocomplete="off" placeholder="輸入夥伴的名字" value="'+esc(saved||'')+'"'+dis+'><p class="help">完成任務後，填寫對方的名字，再按下完成。</p></div>';
+}
+
+function openQ(i){
+  var q=QUESTIONS[i],d=state.done[q.id];
+  cur=i;busy=false;wrongMode=false;
+  markSel(i);
+  ov.innerHTML=
+   '<div class="bq-top"><div class="bq-in"><button type="button" class="bq-back" id="bBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回 Bingo</button><span class="bq-num">Question '+pad(i+1)+' / '+QUESTIONS.length+'</span></div></div>'+
+   '<div class="bq-scroll"><div class="bq-in">'+
+     '<div class="bq-chips"><span class="chip type">'+TYPE_NAME[q.type]+'</span><span class="chip cat">'+esc(q.category)+'</span></div>'+
+     '<h3 class="bq-q">'+esc(q.question)+'</h3>'+
+     (q.hint?'<p class="bq-hint">'+esc(q.hint)+'</p>':'')+
+     '<div class="bq-form" id="bForm">'+inputHTML(q,d&&d.a,!!d)+
+       (d?'<div class="fb ok"><b>你已完成這一題</b></div>':'')+
+       '<div id="bFb" aria-live="polite"></div>'+
+     '</div>'+
+   '</div></div>'+
+   '<div class="bq-bar"><div class="bq-in"><button type="button" class="bq-submit'+(d?' alt':'')+'" id="bSubmit">'+(d?'返回 Bingo 板':(q.type==='social_challenge'?'標記為已完成':'送出答案'))+'</button></div></div>';
+  ov.hidden=false;lock(true);
+  $('bBack').focus();
+}
+
+function readAnswer(q){
+  if(q.type==='multiple_choice'){
+    return [].slice.call(ov.querySelectorAll('.opt[aria-pressed="true"]')).map(function(b){return q.options[+b.getAttribute('data-k')]});
+  }
+  return $('bAns').value;
+}
+function setLocked(on){
+  [].slice.call(ov.querySelectorAll('.opt,#bAns')).forEach(function(el){el.disabled=on});
+}
+function showFb(kind,html){
+  $('bFb').innerHTML=html?'<div class="fb '+kind+'" role="alert">'+html+'</div>':'';
+}
+function resetSubmit(){
+  var q=QUESTIONS[cur],b=$('bSubmit');
+  b.classList.remove('alt');
+  b.textContent=q.type==='social_challenge'?'標記為已完成':'送出答案';
+  wrongMode=false;
+}
+
+function submit(){
+  if(busy||cur<0)return;
+  var q=QUESTIONS[cur];
+  if(state.done[q.id]){closeQ();return;}
+  if(wrongMode){ /* 再試一次 */
+    setLocked(false);showFb('','');
+    [].slice.call(ov.querySelectorAll('.opt')).forEach(function(b){b.setAttribute('aria-pressed','false');b.classList.remove('right','wrong')});
+    resetSubmit();
+    var a=$('bAns');if(a){a.focus()}
+    return;
+  }
+  var ans=readAnswer(q),r=check(q,ans);
+  if(r.status==='invalid'){showFb('err','<b>'+esc(r.msg)+'</b>');var f=$('bAns');if(f)f.focus();return;}
+  if(r.status==='wrong'){
+    var html='<b>還差一點，再想想看！</b>';
+    if(q.correctAnswer!=null)html+='<span>正確答案：'+esc([].concat(q.correctAnswer).join('、'))+'</span>';
+    if(q.explanation)html+='<span>'+esc(q.explanation)+'</span>';
+    showFb('no',html);
+    if(q.type==='multiple_choice'){
+      var right=[].concat(q.correctAnswer);
+      [].slice.call(ov.querySelectorAll('.opt')).forEach(function(b){
+        var t=q.options[+b.getAttribute('data-k')];
+        if(right.indexOf(t)>-1)b.classList.add('right');
+        else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong');
+      });
+    }
+    setLocked(true);wrongMode=true;
+    var sb=$('bSubmit');sb.textContent='再試一次';sb.classList.add('alt');
+    return;
+  }
+  complete(q,ans,r);
+}
+
+function complete(q,ans,r){
+  if(state.done[q.id])return;
+  state.done[q.id]={a:ans,t:Date.now()};
+  save();busy=true;
+  var msg=r.recorded?'已記錄你的答案':(q.type==='social_challenge'?'任務完成！':'回答正確！');
+  var layer=document.createElement('div');
+  layer.className='bq-ok';
+  layer.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="28" fill="none" stroke="#5E8050" stroke-width="4"/><path class="tick" d="M20 33l8 8 16-17" fill="none" stroke="#5E8050" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+    '<p class="t">'+msg+'</p>'+
+    (q.explanation&&!r.recorded?'<p class="e">'+esc(q.explanation)+'</p>':'')+
+    '<p class="s">已完成 '+doneCount()+' / '+QUESTIONS.length+'</p>';
+  layer.addEventListener('click',finish);
+  ov.appendChild(layer);
+  timer=setTimeout(finish,q.explanation&&!r.recorded?2200:1300);
+}
+function finish(){
+  if(timer){clearTimeout(timer);timer=null}
+  if(cur<0)return;
+  closeQ();
+  checkBingo();
+}
+function closeQ(){
+  if(timer){clearTimeout(timer);timer=null}
+  ov.hidden=true;ov.innerHTML='';
+  lock(false);markSel(-1);refresh();
+  var c=cur>=0?grid.children[cur]:null;
+  cur=-1;busy=false;wrongMode=false;
+  if(c)c.focus({preventScroll:true});
+}
+
+/* ---------- Bingo 慶祝 ---------- */
+function checkBingo(){
+  var lines=doneLines(),known=state.lines,fresh=lines.filter(function(l){return known.indexOf(lineKey(l))<0});
+  if(!fresh.length)return;
+  state.lines=lines.map(lineKey);save();
+  showBingo(lines);
+}
+function showBingo(lines){
+  var inLine={};lines.forEach(function(l){l.forEach(function(i){inLine[i]=1})});
+  var mini=QUESTIONS.map(function(q,i){return '<i class="'+(inLine[i]?'l':(isDone(i)?'d':''))+'"></i>'}).join('');
+  var colors=['#8CC46A','#C99560','#C5322A','#AECFE6','#5E8050'],conf='';
+  for(var k=0;k<18;k++){
+    conf+='<span class="conf" style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+colors[k%colors.length]+';animation-delay:'+(Math.random()*0.9).toFixed(2)+'s"></span>';
+  }
+  bw.innerHTML=conf+
+   '<div class="bw-in"><h3>BINGO!</h3><p class="sub2">Congratulations!</p><p class="zh">恭喜你連成 Bingo！</p>'+
+   '<div class="mini" aria-label="已連成的線">'+mini+'</div>'+
+   '<p class="stat">已完成 <b>'+doneCount()+' / '+QUESTIONS.length+'</b> 題 · 連線 <b>'+lines.length+'</b> 條</p>'+
+   '<button type="button" class="bq-submit" id="bwClose">繼續挑戰</button></div>';
+  bw.hidden=false;lock(true);
+  $('bwClose').addEventListener('click',closeBingo);
+  $('bwClose').focus();
+}
+function closeBingo(){
+  bw.hidden=true;bw.innerHTML='';lock(false);
+}
+
+/* ---------- 事件 ---------- */
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('.cell');if(!b)return;
+  openQ(+b.getAttribute('data-i'));
+});
+ov.addEventListener('click',function(e){
+  if(e.target.closest('#bBack')){closeQ();return;}
+  if(e.target.closest('#bSubmit')){submit();return;}
+  var o=e.target.closest('.opt');
+  if(o&&!o.disabled){
+    var q=QUESTIONS[cur];
+    if(q.multiple){o.setAttribute('aria-pressed',o.getAttribute('aria-pressed')==='true'?'false':'true')}
+    else{[].slice.call(ov.querySelectorAll('.opt')).forEach(function(x){x.setAttribute('aria-pressed',x===o?'true':'false')})}
+    showFb('','');
+  }
+});
+ov.addEventListener('input',function(){showFb('','')});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(!bw.hidden)closeBingo();
+  else if(!ov.hidden){busy?finish():closeQ();}
+});
+var resetBtn=$('bReset'),resetTimer=null;
+resetBtn.addEventListener('click',function(){
+  if(resetBtn.getAttribute('data-arm')!=='1'){
+    resetBtn.setAttribute('data-arm','1');resetBtn.textContent='再按一次，確定重設';
+    resetTimer=setTimeout(function(){resetBtn.removeAttribute('data-arm');resetBtn.textContent='重設進度'},4000);
+    return;
+  }
+  clearTimeout(resetTimer);resetBtn.removeAttribute('data-arm');resetBtn.textContent='重設進度';
+  state={done:{},lines:[]};save();refresh();
+});
+
+/* ---------- 啟動 ---------- */
+load();
+state.lines=doneLines().map(lineKey); /* 重新整理時不重複跳出慶祝畫面 */
+buildGrid();refresh();
 })();
 </script>
 
