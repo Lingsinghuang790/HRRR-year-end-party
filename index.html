@@ -40,7 +40,7 @@ a{color:inherit}
 .logo-badge .logo{display:block;width:112px;height:auto}
 .hero h1{margin:auto 0 0;padding-top:18px;font-family:var(--display);font-weight:900;line-height:1.12;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(60,100,145,.5),0 6px 18px rgba(50,90,130,.28)}
 .hero h1 .zh{display:block;font-size:clamp(40px,12vw,58px)}
-.hero h1 .en{display:block;font-family:var(--latin);font-weight:600;font-size:clamp(26px,8vw,38px);color:var(--red);text-shadow:0 2px 0 rgba(255,255,255,.7);margin-top:6px;letter-spacing:.01em}
+.hero h1 .en{display:block;font-family:var(--latin);font-weight:600;font-size:clamp(26px,8vw,38px);color:#B95745;text-shadow:0 2px 0 rgba(255,255,255,.7);margin-top:6px;letter-spacing:.01em}
 .hero h1 .yr{font-family:var(--latin);font-weight:600;font-size:.55em;vertical-align:.35em;margin-right:6px;color:var(--olive);text-shadow:none}
 .hero .lede{margin:14px 0 0;font-size:17px;font-weight:500;color:var(--olive);text-wrap:balance}
 .scene{position:relative;z-index:1;flex:none;align-self:center;display:block;max-width:none;height:var(--sh);width:calc(var(--sh) * 2200 / 276);margin-top:-2px}
@@ -191,6 +191,14 @@ p{margin:0}
 .bw .stat{font-size:15px;color:var(--muted)}
 .bw .stat b{color:var(--b-char);font-family:var(--latin);font-weight:600;font-size:18px}
 .bw .bq-submit{max-width:320px;margin-top:6px}
+.bw-ans{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.bw-ans-h{font-size:13.5px;font-weight:600;color:var(--olive);margin:0 0 6px}
+.bw-ans ol{list-style:none;margin:0;padding:0}
+.bw-ans li{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--line)}
+.bw-ans li:first-child{border-top:0}
+.bw-ans .qn{font-size:12.5px;font-weight:600;color:var(--horn)}
+.bw-ans .qq{font-size:13px;line-height:1.5;color:var(--muted)}
+.bw-ans .qa{font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;word-break:break-word;white-space:pre-wrap}
 .conf{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;z-index:1;animation:bfall 2.6s ease-in forwards}
 @keyframes bfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
 
@@ -206,6 +214,10 @@ p{margin:0}
 .svc .k{font-family:var(--latin);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--horn);font-weight:600}
 .svc h3{font-size:17px}
 .svc p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.svc-link{text-decoration:none;color:inherit;border-color:#C9D9B0;transition:box-shadow .2s,transform .2s}
+.svc-link:hover{box-shadow:0 6px 16px rgba(79,107,36,.14);transform:translateY(-2px)}
+.svc-link:focus-visible{outline:3px solid var(--horn);outline-offset:2px}
+.svc-link .go{margin-top:auto;align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--olive);background:var(--wool);border-radius:999px;padding:3px 11px}
 .statsec{margin-top:36px;border-radius:22px;background:var(--wool);padding:22px 16px 18px}
 .statsec h3{font-size:17px;line-height:1.5;text-align:center;color:var(--olive);padding-inline:6px}
 .statsec h3 small{display:block;font-family:var(--latin);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--horn);margin-bottom:2px}
@@ -220,7 +232,7 @@ p{margin:0}
 .agenda time{font-family:var(--latin);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--olive)}
 .agenda span{font-size:16px;font-weight:500;color:var(--ink);line-height:1.5}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;border-radius:16px;padding:15px 18px;background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(197,50,42,.22)}
-#join{background:#B64039;box-shadow:0 6px 16px rgba(182,64,57,.22)}
+#join{background:#65743B;box-shadow:0 6px 16px rgba(101,116,59,.22)}
 .btn.todo-link{background:#fff;color:var(--muted);border:2px dashed #D8D0BC;box-shadow:none;font-weight:500;font-size:15px}
 .links{display:grid;gap:8px}
 .link{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);min-width:0}
@@ -346,7 +358,7 @@ footer small{font-size:13px;opacity:.85}
     <h2>活動 Bingo<small>Networking Bingo</small></h2>
     <div class="bingo" id="bingoApp">
       <div class="b-grid" id="bGrid" role="group" aria-label="Bingo 題目"></div>
-      <p class="b-hint">點擊任一格，開始挑戰！完成任務，看看你能不能連成 Bingo！</p>
+      <p class="b-hint">點擊任一格，開始挑戰！答對題目、完成任務，連成任意 3 條線就闖關成功！</p>
       <div class="b-prog" role="status" aria-live="polite">
         <div class="b-prog-row"><span>已完成</span><b id="bCount">0 / 16</b></div>
         <div class="b-bar"><i id="bFill"></i></div>
@@ -381,7 +393,7 @@ footer small{font-size:13px;opacity:.85}
     <p class="sub">我們的服務</p>
     <div class="cards2">
       <div class="svc"><span class="k">Weekly</span><h3>週報</h3><p>每週整理人資與職場相關的新知與觀點。</p></div>
-      <div class="svc"><span class="k">Journal</span><h3>顯化日誌</h3><p>記錄目標與心念，陪你一步步實現。</p></div>
+      <a class="svc svc-link" href="https://docs.google.com/forms/d/1LX8LYME7N-hAkgBOQ4FJuKRo5jM7W15BeL3MbFZntYY/edit" target="_blank" rel="noopener"><span class="k">Journal</span><h3>顯化日誌</h3><p>記錄目標與心念，陪你一步步實現。</p><span class="go">前往 ↗</span></a>
     </div>
 
     <div class="cards2" style="margin-top:10px">
@@ -407,7 +419,7 @@ footer small{font-size:13px;opacity:.85}
     <p class="sub">社群連結</p>
     <div class="links">
       <a class="link" href="https://www.instagram.com/hrrr.2024?cnvx=czBybzdvaXJua2Q5" target="_blank" rel="noopener">
-        <span class="lg" style="background:#C5322A">IG</span>
+        <span class="lg" style="background:#B85B49">IG</span>
         <span class="t"><b>Instagram</b><span>@hrrr.2024</span></span><span class="go">前往 ↗</span>
       </a>
       <a class="link" href="https://www.linkedin.com/company/hrrr/" target="_blank" rel="noopener">
@@ -425,12 +437,10 @@ footer small{font-size:13px;opacity:.85}
     <p class="eyebrow">Photos</p>
     <h2>活動照片<small>Moments from Tonight</small></h2>
     <p class="photo-msg">今天玩得開心嗎？歡迎在 LinkedIn 或 Instagram 分享你今天的活動體驗、認識的新朋友，或任何值得紀念的時刻，也別忘了標記 @人資萬應室，讓我們一起延續這份交流與連結！</p>
-    <!-- 活動照片：把 href 換成 Google Drive 連結，並加上 target="_blank" rel="noopener"；換好後可刪除下方「連結待補」標籤 -->
-    <a class="photo-link" id="photoLink" href="#photos">
+    <a class="photo-link" id="photoLink" href="https://photos.app.goo.gl/ZdbowwWqsY5TWnAk8" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
       <b>查看活動照片</b>
-      <span>Google Drive 相簿 ↗</span>
-      <i class="wait-tag">連結待補</i>
+      <span>活動相簿 ↗</span>
     </a>
   </section>
 </main>
@@ -465,7 +475,8 @@ footer small{font-size:13px;opacity:.85}
 /* ===== 活動 Bingo ===== */
 (function(){
 'use strict';
-var KEY='hrrr-bingo-2026-v1';
+var KEY='hrrr-bingo-2026-v2';
+var LINES_TO_WIN=3;
 
 /* ---------- 題庫（只改這裡就能換題目）----------
    type: multiple_choice | short_answer | social_challenge
@@ -475,57 +486,50 @@ var KEY='hrrr-bingo-2026-v1';
    correctAnswer 為 null、acceptedAnswers 為 [] 表示「答案待確認」：只要有作答就算完成。
 */
 var QUESTIONS=[
- {id:1,title:'發起人',category:'認識 HRRR',type:'short_answer',
-  question:'找到至少三位 HRRR 的發起人，並寫下他們的名字。',
+{id:1,title:'發起人',category:'認識 HRRR',type:'short_answer',
+  question:'HRRR 的發起人有哪些？請至少說出三位。',
   placeholder:'輸入名字，用逗號或換行分隔',
-  acceptedAnswers:[],correctAnswer:null,minimumAnswers:3,explanation:''}, /* TODO 待提供發起人名單 */
- {id:2,title:'合作單位',category:'認識 HRRR',type:'short_answer',
-  question:'HRRR 有哪些合作單位？',
-  placeholder:'輸入你知道的合作單位',
-  acceptedAnswers:[],correctAnswer:null,minimumAnswers:1,explanation:''}, /* TODO 待確認題目及答案 */
- {id:3,title:'年中活動',category:'認識夥伴',type:'social_challenge',
-  question:'找到一位參加過 HRRR 六月年中活動的人。'},
- {id:4,title:'設立年份',category:'認識 HRRR',type:'multiple_choice',
+  acceptedAnswers:[],correctAnswer:null,minimumAnswers:3,explanation:''}, /* TODO 待提供發起人名單；目前填滿 3 位即算完成 */
+ {id:2,title:'不同職能',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位和你負責不同 HR Function 的夥伴，並寫下他的名字。'},
+ {id:3,title:'設立年份',category:'認識 HRRR',type:'multiple_choice',
   question:'HRRR 正式設立的年份是？',
   options:['2022','2023','2024','2025'],multiple:false,
-  correctAnswer:null,explanation:''}, /* TODO 待提供正確年份（選項也可調整） */
- {id:5,title:'贊助物品',category:'認識 HRRR',type:'short_answer',
-  question:'HRRR 唯一贊助的實體物品是什麼？',hint:'提示：類似日誌',
-  placeholder:'輸入你的答案',
-  acceptedAnswers:[],correctAnswer:null,minimumAnswers:1,explanation:''}, /* TODO 待提供答案 */
- {id:6,title:'子社群',category:'認識 HRRR',type:'short_answer',
-  question:'HRRR 有哪些社群？請至少寫出兩個。',
-  placeholder:'輸入社群名稱，用逗號或換行分隔',
-  acceptedAnswers:[
-   ['The Future of Jobs Study Club','Future of Jobs Study Club','Future of Jobs','未來工作讀書會'],
-   ['心想事成聊天室','心思事成聊天室','心想事成'],
-   ['Taiwan Relocation Language Exchange','Taiwan Relocation','Relocation Language Exchange']
-  ],
-  correctAnswer:'The Future of Jobs Study Club、心想事成聊天室、Taiwan Relocation Language Exchange',
-  minimumAnswers:2,explanation:'這三個都是 HRRR 的子社群。'},
- {id:7,title:'每週分享',category:'認識 HRRR',type:'short_answer',
-  question:'HRRR 每週固定分享什麼資訊？',
-  placeholder:'輸入你的答案',
-  acceptedAnswers:['週報','HRRR 週報','weekly'],correctAnswer:'週報',minimumAnswers:1,
-  explanation:'HRRR 每週都會發送週報。'}, /* TODO 請確認此答案 */
+  correctAnswer:'2024',explanation:''},
+ {id:4,title:'不做 HR',category:'分享交流',type:'social_challenge',
+  question:'找一位夥伴聊聊：如果不做 HR，你最想從事什麼工作？並寫下他的名字。'},
+ {id:5,title:'周邊商品',category:'認識 HRRR',type:'multiple_choice',
+  question:'HRRR 唯一的周邊商品是什麼？',
+  options:['年度限定桌曆','顯化日誌','HRRR 專屬筆記本','品牌聯名咖啡杯'],multiple:false,
+  correctAnswer:'顯化日誌',explanation:''},
+ {id:6,title:'舒壓方式',category:'分享交流',type:'social_challenge',
+  question:'找一位夥伴，聊聊他壓力大時會做什麼或吃什麼來紓壓？並寫下他的名字。'},
+ {id:7,title:'子社群',category:'認識 HRRR',type:'multiple_choice',
+  question:'HRRR 目前有幾個子社群？',
+  options:['兩個','三個','四個','五個'],multiple:false,
+  correctAnswer:'三個',explanation:''},
  {id:8,title:'怎麼認識',category:'認識夥伴',type:'social_challenge',
-  question:'找一個不認識的人，問問他是怎麼認識 HRRR 的。'},
+  question:'找一個不認識的人，問他是怎麼認識 HRRR 的，並寫下他的名字。'},
  {id:9,title:'同產業',category:'認識夥伴',type:'social_challenge',
-  question:'找到一位和你在同產業的夥伴，請他簽名。'},
+  question:'找到一位和你在同產業工作的夥伴，並寫下他的名字。'},
  {id:10,title:'你辛苦了',category:'分享交流',type:'social_challenge',
-  question:'跟你旁邊的人說一聲「你辛苦了」，請他簽名。'},
- {id:11,title:'書影音',category:'分享交流',type:'social_challenge',
-  question:'和一位夥伴分享你最近看的書、電影或影集，請他簽名。'},
- {id:12,title:'跨產業',category:'認識夥伴',type:'social_challenge',
-  question:'找到一位和你做不同行業的人，請他簽名。'},
- {id:13,title:'同校',category:'認識夥伴',type:'social_challenge',
-  question:'找到一位同校的夥伴，請他簽名。'},
- {id:14,title:'同年資',category:'認識夥伴',type:'social_challenge',
-  question:'找到一位和你工作年資相同的夥伴，請他簽名。'},
- {id:15,title:'不做 HR',category:'分享交流',type:'social_challenge',
-  question:'找一位夥伴，和他聊聊如果不做 HR，你會做什麼。'},
- {id:16,title:'舒壓方式',category:'分享交流',type:'social_challenge',
-  question:'壓力大的時候，你會做什麼事或吃什麼來舒壓？請夥伴分享並簽名。'}
+  question:'跟身旁的一位夥伴說聲：「你辛苦了！」並寫下他的名字。'},
+ {id:11,title:'年中活動',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位參加過 HRRR 六月年中活動「HR 數位韌性：從情緒量化到 ESG 管理」的夥伴，並寫下他的名字。'},
+ {id:12,title:'書影音',category:'分享交流',type:'social_challenge',
+  question:'和一位夥伴分享你最近看過的一本書、一部電影或一部影集，並寫下他的名字。'},
+ {id:13,title:'合作單位',category:'認識 HRRR',type:'multiple_choice',
+  question:'HRRR 沒有跟哪個單位合作過？',
+  options:['EAP','聊心茶室','ATD','Speak'],multiple:false,
+  correctAnswer:'ATD',explanation:''},
+ {id:14,title:'同校',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位同校的夥伴，並寫下他的名字。'},
+{id:15,title:'週報日',category:'認識 HRRR',type:'multiple_choice',
+  question:'HRRR 固定在每週哪一天發布週報？',
+  options:['週五','週一','週日','週三'],multiple:false,
+  correctAnswer:'週一',explanation:''},
+ {id:16,title:'同年資',category:'認識夥伴',type:'social_challenge',
+  question:'找到一位和你工作年資一樣的夥伴擊掌，並寫下他的名字。'}
 ];
 var TYPE_NAME={multiple_choice:'選擇題',short_answer:'簡答題',social_challenge:'社交挑戰'};
 
@@ -618,7 +622,7 @@ function refresh(){
   $('bFill').style.width=(n/QUESTIONS.length*100)+'%';
   var bl=$('bLines');
   bl.hidden=!lines.length;
-  bl.textContent='已連成 '+lines.length+' 條 Bingo';
+  bl.textContent='已連成 '+lines.length+' 條 Bingo（連成 '+LINES_TO_WIN+' 條即闖關成功）';
 }
 function markSel(i){
   var cells=grid.children;
@@ -700,15 +704,12 @@ function submit(){
   if(r.status==='invalid'){showFb('err','<b>'+esc(r.msg)+'</b>');var f=$('bAns');if(f)f.focus();return;}
   if(r.status==='wrong'){
     var html='<b>還差一點，再想想看！</b>';
-    if(q.correctAnswer!=null)html+='<span>正確答案：'+esc([].concat(q.correctAnswer).join('、'))+'</span>';
+    if(q.type!=='multiple_choice'&&q.correctAnswer!=null)html+='<span>正確答案：'+esc([].concat(q.correctAnswer).join('、'))+'</span>';
     if(q.explanation)html+='<span>'+esc(q.explanation)+'</span>';
     showFb('no',html);
     if(q.type==='multiple_choice'){
-      var right=[].concat(q.correctAnswer);
       [].slice.call(ov.querySelectorAll('.opt')).forEach(function(b){
-        var t=q.options[+b.getAttribute('data-k')];
-        if(right.indexOf(t)>-1)b.classList.add('right');
-        else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong');
+        if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong');
       });
     }
     setLocked(true);wrongMode=true;
@@ -753,7 +754,14 @@ function checkBingo(){
   var lines=doneLines(),known=state.lines,fresh=lines.filter(function(l){return known.indexOf(lineKey(l))<0});
   if(!fresh.length)return;
   state.lines=lines.map(lineKey);save();
-  showBingo(lines);
+  if(lines.length>=LINES_TO_WIN&&known.length<LINES_TO_WIN)showBingo(lines);
+}
+function answersHTML(){
+  return QUESTIONS.map(function(q,i){
+    var d=state.done[q.id];if(!d)return '';
+    var a=[].concat(d.a).join('、');
+    return '<li><span class="qn">'+pad(i+1)+' '+esc(q.title)+'</span><span class="qq">'+esc(q.question)+'</span><b class="qa">'+esc(a)+'</b></li>';
+  }).join('');
 }
 function showBingo(lines){
   var inLine={};lines.forEach(function(l){l.forEach(function(i){inLine[i]=1})});
@@ -763,13 +771,14 @@ function showBingo(lines){
     conf+='<span class="conf" style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+colors[k%colors.length]+';animation-delay:'+(Math.random()*0.9).toFixed(2)+'s"></span>';
   }
   bw.innerHTML=conf+
-   '<div class="bw-in"><h3>BINGO!</h3><p class="sub2">Congratulations!</p><p class="zh">恭喜你連成 Bingo！</p>'+
+   '<div class="bw-in"><h3>BINGO!</h3><p class="sub2">Congratulations!</p><p class="zh">恭喜闖關成功！你已連成 '+lines.length+' 條 Bingo</p>'+
    '<div class="mini" aria-label="已連成的線">'+mini+'</div>'+
    '<p class="stat">已完成 <b>'+doneCount()+' / '+QUESTIONS.length+'</b> 題 · 連線 <b>'+lines.length+'</b> 條</p>'+
+   '<div class="bw-ans"><p class="bw-ans-h">已回答內容（供工作人員檢查）</p><ol>'+answersHTML()+'</ol></div>'+
    '<button type="button" class="bq-submit" id="bwClose">繼續挑戰</button></div>';
   bw.hidden=false;lock(true);
   $('bwClose').addEventListener('click',closeBingo);
-  $('bwClose').focus();
+  $('bwClose').focus({preventScroll:true});
 }
 function closeBingo(){
   bw.hidden=true;bw.innerHTML='';lock(false);
